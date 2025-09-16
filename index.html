@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Payroll Calculator</title>
+    <script src="jquery-3.7.1.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif; 
+            margin: 30px; 
+            background: #f6f6f6;
+        }
+        h2 {
+            color: #234060;
+        }
+        label {
+            font-weight: bold;
+            display: inline-block;
+            min-width: 160px;
+        }
+        input[type="number"] {
+            padding: 8px;
+            margin-bottom: 10px;
+            width: 200px;
+        }
+        button {
+            padding: 8px 15px;
+            margin: 12px 0;
+            font-size: 14px;
+            background: #428bca;
+            color: #fff;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .result {
+            background: #fff;
+            padding: 16px;
+            margin-top: 18px;
+            border-radius: 5px;
+            box-shadow: 0 1px 6px #ccc;
+            max-width: 350px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Employee Payroll Calculator</h2>
+    <label>Basic Salary:</label>
+    <input type="number" id="basic" min="0" step="0.01"><br>
+
+    <label>HRA:</label>
+    <input type="number" id="hra" min="0" step="0.01"><br>
+
+    <label>DA:</label>
+    <input type="number" id="da" min="0" step="0.01"><br>
+
+    <label>Incentives/Allowances:</label>
+    <input type="number" id="incentive" min="0" step="0.01"><br>
+
+    <button id="calcBtn">Calculate Salary</button>
+
+    <div class="result">
+        <p id="gross"></p>
+        <p id="tax"></p>
+        <p id="net"></p>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            $("#calcBtn").click(function () {
+                // Get the input values
+                let basic = parseFloat($("#basic").val()) || 0;
+                let hra = parseFloat($("#hra").val()) || 0;
+                let da = parseFloat($("#da").val()) || 0;
+                let incentive = parseFloat($("#incentive").val()) || 0;
+
+                // Calculate gross salary
+                let gross = basic + hra + da + incentive;
+
+                // Determine tax rate
+                let taxRate = 0;
+                if (gross > 80000) {
+                    taxRate = 0.20;
+                } else if (gross > 60000) {
+                    taxRate = 0.15;
+                } else if (gross > 40000) {
+                    taxRate = 0.10;
+                } else if (gross > 20000) {
+                    taxRate = 0.05;
+                }
+
+                // Calculate tax and net salary
+                let taxAmt = gross * taxRate;
+                let net = gross - taxAmt;
+
+                // Output results
+                $("#gross").html("<b>Gross Salary:</b> ₹" + gross.toFixed(2));
+                $("#tax").html("<b>Tax Amount:</b> ₹" + taxAmt.toFixed(2));
+                $("#net").html("<b>Net Salary:</b> ₹" + net.toFixed(2));
+            });
+        });
+    </script>
+</body>
+</html>
